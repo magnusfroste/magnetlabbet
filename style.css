@@ -59,9 +59,9 @@ h2 { margin:0; font-size:1.7em; color:var(--brand); }
 .choices button.wrong::before { content:'✘ '; color:var(--wrong); font-weight:800; }
 h1 { letter-spacing:-.01em; }
 h1::after { content:''; display:inline-block; width:.9em; height:.55em; margin-left:.25em; border-radius:.12em; background:linear-gradient(90deg,var(--brand) 50%,var(--accent) 50%); vertical-align:.12em; }
-.stations { grid-template-columns:repeat(auto-fit,minmax(min(100%,12.5em),1fr)); gap:calc(var(--unit)*.7); }
-.station { min-height:6.6em; padding:.8em 1em; }
-.station .ico { width:2.4em; height:2.4em; }
+.stations { grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr)); gap:calc(var(--unit)*.7); }
+.station { min-height:4.6em; padding:.7em 2.6em .7em .8em; display:grid; grid-template-columns:auto 1fr; column-gap:.7em; row-gap:.1em; align-items:center; align-content:center; }
+.station .ico { width:2.6em; height:2.6em; grid-row:span 2; }
 .station b { font-size:1.15em; }
 .station.master { background:linear-gradient(135deg,#fff 60%,#ffe9ec); }
 .num { display:inline-grid; place-items:center; min-width:1.5em; height:1.5em; border-radius:50%; background:var(--brand); color:#fff; font-size:.7em; vertical-align:.15em; margin-right:.15em; }

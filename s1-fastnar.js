@@ -87,7 +87,7 @@ function startFastnar() {
   let mode = 'explore'; let items = []; let held = null; let off = { x: 0, y: 0 }; let say = null; let task = null;
   const shelf = () => THINGS.map((t, i) => { const row = i < 7 ? 0 : 1; const col = row ? i - 7 : i; const n = row ? 6 : 7;
     const x = (W / n) * (col + 0.5); const y = row ? 396 : 316; return { ...t, x, y, hx: x, hy: y, state: 'home', vy: 0, slot: -1 }; });
-  const reset = () => { items = shelf(); say = null; };
+  const reset = () => { items = shelf(); say = null; mode = 'explore'; task = null; };
   reset();
   $('fastnar-reset').onclick = () => { tick(); reset(); };
   const usedSlots = () => new Set(items.filter((i) => i.state === 'stuck' || i.state === 'fly').map((i) => i.slot));
