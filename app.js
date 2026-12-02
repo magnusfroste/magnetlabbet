@@ -7,13 +7,15 @@ const UPDATED = document.querySelector('meta[name="skolappar:updated"]')?.conten
 
 const STATIONS = [S_FASTNAR, S_FALT, S_ELMAGNET, S_MOTOR, S_GENERATOR, S_SUPRA, S_TAG, S_FUSION];
 
-// Lgr22: what each station trains (from Skolverket's central content)
+// Lgr22: the central content each station trains (quoted from Skolverket)
 const LGR = [
-  ['FY.1-3.4.1', 'Hur material kan sorteras efter egenskaper, till exempel om de är magnetiska', [1]],
-  ['FY.7-9.1.8', 'Sambandet mellan elektricitet och magnetism, och hur det används i elektrisk utrustning', [3, 4, 5, 7]],
-  ['FY.4-6.1.3 / FY.7-9.1.4', 'Energiformer och energikällor', [5, 8]],
-  ['FY.4-6.1.7 / FY.7-9.1.9', 'Krafter och rörelse: dragning, repulsion, svävning', [2, 6, 7]],
-  ['TK.4-6.2', 'Tekniska lösningar med elkomponenter som ger rörelse', [3, 4, 7]],
+  ['FY.1-3.4.1', 'Hur material kan sorteras efter några egenskaper, till exempel utseende, om de är magnetiska och om de flyter eller sjunker i vatten. Hur materialen kan återvinnas.', [1]],
+  ['FY.7-9.1.8', 'Sambandet mellan elektricitet och magnetism samt mellan ström och spänning i elektriska kretsar. Hur kretsarna kan användas i elektrisk utrustning.', [2, 3, 4, 5]],
+  ['FY.4-6.1.3', 'Energiformer samt olika typer av energikällor och deras påverkan på miljön.', [5, 8]],
+  ['FY.7-9.1.4', 'Energins flöde och oförstörbarhet samt olika energislags kvalitet. Olika typer av energikällor samt deras för- och nackdelar för samhället och miljön.', [5, 8]],
+  ['FY.4-6.1.7', 'Krafter och rörelser som kan observeras och mätas i vardagssituationer.', [1, 2, 6, 7]],
+  ['FY.7-9.1.9', 'Krafter, rörelser och rörelseförändringar samt hur kunskaper om detta kan användas, till exempel i frågor om trafiksäkerhet.', [2, 6, 7]],
+  ['TK.4-6.2.4', 'Tekniska lösningar som utnyttjar elkomponenter och enkel elektronik för att åstadkomma ljud, ljus eller rörelse, till exempel larm och belysning. Begrepp som används i samband med detta.', [3, 4, 5, 7]],
 ];
 
 // Small pictures for the station buttons (drawn here, nothing to download)
@@ -59,8 +61,8 @@ function buildScreens() {
     </section>`);
   });
   home.insertAdjacentHTML('beforeend', `<button class="station master" data-go="quiz" type="button">${icon('quiz')}<b>Magnetmästare</b><small>quiz från alla stationer</small><i id="star-quiz"></i></button>`);
-  $('lgr').innerHTML = LGR.map(([id, what, st]) => `<li><b>${id}</b> ${what} <span class="st">– station ${st.join(', ')}</span></li>`).join('');
-  $('version').textContent = `Version ${VERSION} · uppdaterad ${UPDATED}`;
+  $('lgr').innerHTML = LGR.map(([id, what, st]) => `<li><b>${id}</b> ”${what}” <span class="st">Station ${st.join(', ')}.</span></li>`).join('');
+  $('version').textContent = $('version-adult').textContent = `Version ${VERSION} · uppdaterad ${UPDATED}`;
 }
 
 // The final quiz: [question, the right answer, three wrong ones, the explanation]

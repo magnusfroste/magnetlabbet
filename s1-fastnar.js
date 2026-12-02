@@ -180,7 +180,7 @@ function startFastnar() {
         const it = { ...th, x: 300, y: 350, hx: 300, hy: 350, state: 'home', vy: 0, slot: -1 }; items.push(it);
         task = { it, done: api.done, miss: api.miss };
       },
-    })), (t) => { if (!t) { task = null; items = items.filter((i) => i.state !== 'home'); } });
+    })), (t) => { $('fastnar-controls').hidden = !!t; if (!t) { task = null; items = items.filter((i) => i.state !== 'home'); } });
   };
-  explorePhase('fastnar');
+  explorePhase('fastnar'); $('fastnar-controls').hidden = false;
 }

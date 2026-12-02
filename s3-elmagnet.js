@@ -57,7 +57,7 @@ function startElmagnet() {
       for (let i = 0; i < loops; i++) { const y = 124 + (i + 0.5) * (108 / loops); ctx.strokeStyle = on ? '#e0802f' : COL.copper; ctx.beginPath(); ctx.ellipse(NX, y, 15, 5, 0, 0, Math.PI); ctx.stroke(); }
       text(ctx, `${turns} varv`, NX + 62, 178, 15, COL.ink, 'center', 700);
       // poles
-      if (on) { const tipN = !rev; pill(ctx, tipN ? 'N' : 'S', NX - 44, TIP - 18, 15, tipN ? COL.n : COL.s, '#fff'); pill(ctx, tipN ? 'S' : 'N', NX - 44, 112, 15, tipN ? COL.s : COL.n, '#fff'); }
+      if (on) { const tipN = !rev; pill(ctx, tipN ? 'N' : 'S', NX + 36, TIP - 14, 15, tipN ? COL.n : COL.s, '#fff'); pill(ctx, tipN ? 'S' : 'N', NX + 36, 118, 15, tipN ? COL.s : COL.n, '#fff'); }
       // wires, switch, battery
       ctx.strokeStyle = '#3a4152'; ctx.lineWidth = 3; ctx.lineJoin = 'round';
       polyline(ctx, wire1.slice(0, 2)); ctx.stroke(); polyline(ctx, wire1.slice(2)); ctx.stroke(); polyline(ctx, wire2); ctx.stroke();
@@ -81,7 +81,7 @@ function startElmagnet() {
         else if (!c.land) { c.vy += 1100 * dt; c.y += c.vy * dt; c.x = lerp(c.x, c.fx, 0.08); if (c.y >= c.fy) { c.y = c.fy; c.land = true; c.vy = 0; } }
         clipShape(ctx, c.x, c.y, c.up ? 1.45 + c.r * 0.2 : c.r);
       });
-      pill(ctx, `Lyfter ${lifted()} gem`, 470, 300, 15, '#fff', COL.ink);
+      pill(ctx, `Lyfter ${lifted()} gem`, 190, 412, 15, '#fff', COL.ink);
       if (check && changed > check.since && performance.now() - changed > 1300) { const c = check; check = null; c.f(lifted()); }
     },
   });

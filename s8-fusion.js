@@ -103,6 +103,6 @@ function startFusion() {
       run(api) { task = { secs: 8, done: () => api.done('Magnetfälten höll plasman borta från väggen.'), miss: api.miss }; } },
     qs[0], qs[1], qs[2], qs[3],
   ];
-  $('fusion-start').onclick = () => challenge('fusion', L, tasks, (t) => { if (!t) { task = null; prog = 0; } });
+  $('fusion-start').onclick = () => challenge('fusion', L, tasks, (t) => { if (!t) { task = null; prog = 0; ctl = 0; ctlEl.value = '0'; if (alive() < N * 0.5) restart(); } });
   explorePhase('fusion');
 }
